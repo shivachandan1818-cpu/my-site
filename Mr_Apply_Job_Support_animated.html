@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr.Apply | UK job support, resumes and applications</title>
+<meta name="description" content="Resume making, targeted job applications, interview support and full job search help for job seekers in the UK. UK-format CVs, weekly progress updates and a free profile review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--text:#0c1f3f;--muted:#4d6080;--line:#d9e2f0;--tint:#e6edf8;--navy:#0c1f3f;--navy2:#15346a;--red:#c81e32;--gold:#f5b94a;--on-navy:#ffffff;--soft:#b9c8e0;--green:#188038;--hd:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1628;--card:#11233f;--text:#eef3fa;--muted:#a9b9d0;--line:#243c63;--tint:#0e1d35;--navy:#07111f;--navy2:#1a3d78}}
+:root[data-theme="dark"]{--bg:#0a1628;--card:#11233f;--text:#eef3fa;--muted:#a9b9d0;--line:#243c63;--tint:#0e1d35;--navy:#07111f;--navy2:#1a3d78}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--hd);letter-spacing:-.01em}
+.offer{background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:14.5px;padding:10px 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:var(--hd);font-weight:800;font-size:24px;text-decoration:none}
+.logo span{color:var(--gold)}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:13px 26px;border-radius:12px;text-decoration:none;box-shadow:0 6px 18px rgba(200,30,50,.28);border:2px solid var(--red);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:2px solid var(--soft);color:var(--on-navy);box-shadow:none}
+.hero{background:var(--navy);color:var(--on-navy);padding:0 0 76px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:var(--navy2);opacity:.55}
+.hero .wrap{position:relative;z-index:1}
+.hero header .logo{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:26px}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.04;font-weight:800;margin:20px 0 16px}
+.hero p{color:var(--soft);font-size:19px;max-width:560px;margin:0 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.checks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 22px;color:#fff;font-weight:500;font-size:15.5px}
+.checks li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:8px}
+.sheet{background:#fff;color:#1f2937;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden;transform:rotate(1.6deg)}
+.sheet .bar{background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;display:flex;justify-content:space-between;gap:10px}
+.sheet .bar em{font-style:normal;font-weight:500;opacity:.9}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th{background:#f1f3f4;text-align:left;font-weight:700;padding:9px 12px;border-bottom:1px solid #dadce0}
+.sheet td{padding:10px 12px;border-bottom:1px solid #e8eaed;white-space:nowrap}
+.sheet td.lk{color:#1a56db;text-decoration:underline}
+.sheet .ok{background:#e6f4ea;color:#137333;font-weight:700;font-size:12.5px;padding:2px 10px;border-radius:999px}
+.sheet .cap{font-size:12.5px;color:#5f6368;padding:10px 14px;margin:0;background:#fafafa}
+section{padding:70px 0}
+h2{font-size:clamp(28px,4.6vw,40px);line-height:1.12;font-weight:800;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 32px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 2px 0 rgba(12,31,63,.04)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.num{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
+.tint{background:var(--tint)}
+.band{background:var(--navy);color:var(--on-navy)}
+.band .lead{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stat{border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:24px}
+.stat b{display:block;font-family:var(--hd);font-size:34px;line-height:1.1;color:var(--gold);margin-bottom:4px}
+.stat span{color:var(--soft);font-size:15.5px}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.perk{display:flex;gap:16px;align-items:flex-start}
+.perk .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:24px}
+.perk h3{margin:0 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:700}
+.plans{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding-top:28px}
+.plan .price{font-family:var(--hd);font-size:42px;font-weight:800;line-height:1.05;margin:8px 0 2px}
+.plan .per{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;font-size:15px}
+.plan li{padding:4px 0 4px 24px;position:relative;color:var(--muted)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.plan li b{color:var(--text)}
+.plan .btn{margin-top:auto;text-align:center;background:transparent;color:var(--text);border-color:var(--text);box-shadow:none}
+.plan .btn:hover{background:var(--text);color:var(--bg)}
+.plan .tag{position:absolute;top:-13px;left:20px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px}
+.plan .tag.alt{background:var(--gold);color:#0c1f3f}
+.plan.best{background:var(--navy);border:2px solid var(--red);transform:translateY(-6px);box-shadow:0 22px 40px rgba(12,31,63,.28)}
+.plan.best h3,.plan.best .price{color:#fff}
+.plan.best .per,.plan.best li{color:var(--soft)}
+.plan.best li b{color:#fff}
+.plan.best li::before{color:var(--gold)}
+.plan.best .btn{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 6px 18px rgba(200,30,50,.35)}
+.form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:14.5px;font-weight:700;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.form input:focus,.form select:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 3px rgba(21,52,106,.25)}
+.form button{font:inherit;font-weight:700}
+.note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+#fb{display:none;margin-top:16px}#fb textarea{min-height:140px}
+.contact{text-align:center;background:var(--navy);color:var(--on-navy)}
+.contact .lead{color:var(--soft)}
+.contact .mail{display:inline-block;font-family:var(--hd);font-size:clamp(20px,4.5vw,30px);font-weight:800;margin:10px 0 24px;word-break:break-all;color:var(--gold)}
+footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.sheet{transform:none}.plan.best{transform:none}section{padding:52px 0}}
+
+/* ---------- Motion + popups ---------- */
+.sheet tbody tr{opacity:0;animation:rowIn .55s cubic-bezier(.2,.9,.3,1) forwards}
+.sheet tbody tr:nth-child(1){animation-delay:.7s}.sheet tbody tr:nth-child(2){animation-delay:1.5s}.sheet tbody tr:nth-child(3){animation-delay:2.3s}.sheet tbody tr:nth-child(4){animation-delay:3.1s}
+.sheet .ok{display:inline-block;opacity:0;animation:stamp .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.sheet tbody tr:nth-child(1) .ok{animation-delay:1.1s}.sheet tbody tr:nth-child(2) .ok{animation-delay:1.9s}.sheet tbody tr:nth-child(3) .ok{animation-delay:2.7s}.sheet tbody tr:nth-child(4) .ok{animation-delay:3.5s}
+.hero .cta .btn:first-child{animation:ring 2.4s 3.8s 3}
+@keyframes rowIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 6px 18px rgba(200,30,50,.28),0 0 0 0 rgba(200,30,50,.55)}70%,100%{box-shadow:0 6px 18px rgba(200,30,50,.28),0 0 0 16px rgba(200,30,50,0)}}
+.plan.pre{opacity:0;transform:translateY(26px) scale(.96)}
+.plan.pre.show{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1)}
+.plan.best.pre.show{transform:translateY(-6px)}
+@media (max-width:860px){.plan.best.pre.show{transform:none}}
+.ov{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,17,31,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ov.on{display:flex;animation:ovIn .25s both}
+.ov.out{animation:ovOut .2s both}
+.pop{position:relative;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:var(--card);color:var(--text);border-radius:20px;padding:30px 26px 26px;box-shadow:0 30px 70px rgba(0,0,0,.45);outline:none}
+.pop h3{font-size:24px;margin:0 0 6px}
+.pop p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.pop .x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+.pop .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pop .btn{font:inherit;font-weight:700;font-size:16px;padding:12px 22px}
+.pop .btn.alt{background:transparent;color:var(--text);border-color:var(--text);box-shadow:none}
+.pop .price{font-family:var(--hd);font-size:46px;font-weight:800;line-height:1.05}
+.pop ul{list-style:none;padding:0;margin:14px 0 0;font-size:15.5px}
+.pop li{padding:4px 0 4px 26px;position:relative;color:var(--muted)}
+.pop li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.pop li b{color:var(--text)}
+.pop .fine{font-size:13px;margin:16px 0 0}
+.pop .mailbig{display:block;font-family:var(--hd);font-weight:800;font-size:clamp(19px,5vw,24px);word-break:break-all;margin:6px 0 4px}
+.pop.zoom{animation:zoomIn .5s cubic-bezier(.2,.9,.3,1) both}
+.pop.flip{animation:flipIn .7s cubic-bezier(.2,.8,.2,1) both}
+.pop.drop{animation:dropIn .7s cubic-bezier(.3,1.4,.5,1) both;text-align:center}
+.pop.shake{animation:dropShake .8s both;text-align:center;border-top:5px solid var(--red)}
+.pop.drop .acts,.pop.shake .acts{justify-content:center}
+.ov.out .pop{animation:popOut .2s both}
+.chk{width:76px;height:76px;margin:0 auto 10px;display:block}
+.chk circle{stroke-dasharray:152;stroke-dashoffset:152;animation:draw .6s .15s forwards}
+.chk path{stroke-dasharray:44;stroke-dashoffset:44;animation:draw .4s .6s forwards}
+.conf{position:absolute;left:50%;top:70px;width:9px;height:9px;border-radius:2px;opacity:0;animation:burst 1.1s .25s ease-out forwards;pointer-events:none}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:min(330px,calc(100vw - 32px));background:var(--card);color:var(--text);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:16px 44px 16px 16px;box-shadow:0 18px 44px rgba(0,0,0,.3);transform:translateX(130%);visibility:hidden}
+.toast.on{visibility:visible;animation:toastIn .7s cubic-bezier(.2,.9,.3,1.15) forwards}
+.toast.off{visibility:visible;animation:toastOut .35s forwards}
+.toast b{display:block;font-family:var(--hd);font-size:18px}
+.toast p{margin:2px 0 12px;font-size:14.5px;color:var(--muted)}
+.toast .btn{font:inherit;font-weight:700;font-size:14.5px;padding:9px 18px}
+.toast .x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+@keyframes ovOut{from{opacity:1}to{opacity:0}}
+@keyframes zoomIn{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
+@keyframes flipIn{from{transform:perspective(900px) rotateY(-95deg);opacity:0}to{transform:perspective(900px) rotateY(0);opacity:1}}
+@keyframes dropIn{from{transform:translateY(-90px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes dropShake{0%{transform:translateY(-40px);opacity:0}25%{transform:none;opacity:1}40%{transform:translateX(-12px)}55%{transform:translateX(10px)}70%{transform:translateX(-7px)}85%{transform:translateX(4px)}100%{transform:none;opacity:1}}
+@keyframes popOut{to{transform:scale(.92);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@keyframes toastIn{from{transform:translateX(130%)}to{transform:none}}
+@keyframes toastOut{from{transform:none}to{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+
+/* ---------- Trust, FAQ, sticky CTA ---------- */
+.promise .card{border-top:4px solid var(--red)}
+.promise .card .ic{font-size:28px;margin-bottom:8px}
+.faq{max-width:860px}
+.faqs details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faqs summary{cursor:pointer;list-style:none;padding:18px 56px 18px 20px;font-weight:700;position:relative}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:var(--red);transition:transform .3s}
+.faqs details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faqs .ans{padding:0 20px 18px;margin:0;color:var(--muted);font-size:16px}
+.faqs details[open] .ans{animation:faqIn .35s ease both}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.form textarea{min-height:110px;resize:vertical}
+.form .chk-row{display:flex;gap:12px;align-items:flex-start}
+.form .chk-row input{width:20px;height:20px;margin-top:3px;flex:none}
+.form .chk-row label{margin:0;font-weight:500}
+.form .hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:translateY(160%);visibility:hidden}
+.sticky.on{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+.sticky span{font-weight:700;font-size:15px;line-height:1.25}
+.sticky .btn{padding:10px 18px;font-size:15px;white-space:nowrap}
+@media (max-width:860px){.sticky{display:flex}.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:96px}}
+
+#finder{font:inherit;font-weight:700;font-size:16px}
+.extras{display:flex;flex-wrap:wrap;gap:10px 24px}
+.form .xl{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;font-size:15.5px}
+.form .xl input{width:18px;height:18px}
+.qdots{display:flex;gap:6px;margin:0 0 14px}
+.qdots i{height:6px;flex:1;border-radius:3px;background:var(--line);transition:background .3s}
+.qdots i.on{background:var(--red)}
+.qstep{animation:qIn .4s cubic-bezier(.2,.9,.3,1) both}
+.qstep.back{animation-name:qBack}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:0 0 10px;cursor:pointer;transition:border-color .2s,transform .2s}
+.opt:hover,.opt:focus-visible{border-color:var(--red);transform:translateX(4px)}
+.pick .price{margin:6px 0 0}
+.pick .why{font-size:15px}
+@keyframes qIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes qBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="offer">🎁 Free profile review for new clients. Send your CV and we’ll tell you what to fix.</div>
+<div class="hero">
+<div class="wrap">
+<header><a class="logo" href="#top">Mr.<span>Apply</span></a><a class="btn" href="mailto:mr.applyusuk@gmail.com?subject=Job%20support%20enquiry">Get in touch</a></header>
+<div class="hero-grid">
+<div>
+<span class="pill">🇬🇧 Built for the UK job market</span>
+<h1>Get hired in the UK, with a recruiter on your side.</h1>
+<p>We build your UK-format CV, apply to carefully matched roles on your behalf, and coach you through interviews, so you can focus on getting hired.</p>
+<div class="cta"><a class="btn" href="#details">Request a free profile review</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+<ul class="checks"><li>Free profile review</li><li>Daily links in your Google Sheet</li><li>UK jobs only</li></ul>
+</div>
+<div class="sheet">
+<div class="bar"><span>Your daily application tracker</span><em>Example</em></div>
+<table><thead><tr><th>Date</th><th>Role</th><th>Link</th><th>Status</th></tr></thead><tbody>
+<tr><td>14 Dec</td><td>Data Analyst, Leeds</td><td class="lk">View job</td><td><span class="ok">Applied</span></td></tr>
+<tr><td>14 Dec</td><td>Warehouse Operative, Sheffield</td><td class="lk">View job</td><td><span class="ok">Applied</span></td></tr>
+<tr><td>15 Dec</td><td>Junior BI Analyst, Manchester</td><td class="lk">View job</td><td><span class="ok">Applied</span></td></tr>
+<tr><td>15 Dec</td><td>Customer Support, Remote UK</td><td class="lk">View job</td><td><span class="ok">Applied</span></td></tr>
+</tbody></table>
+<p class="cap">Example layout. Your sheet lists the real link for every job we apply to.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section id="services"><div class="wrap">
+<h2>What we do</h2>
+<p class="lead">Everything in your job search, handled in one place.</p>
+<div class="grid">
+<div class="card"><h3>Resume making</h3><p>ATS-friendly, UK-format CVs written for the roles and employers you’re targeting.</p></div>
+<div class="card"><h3>Targeted applications</h3><p>700–1,000 highly relevant applications a month, matched to your skills, experience and goals.</p></div>
+<div class="card"><h3>Interview support</h3><p>Mock interviews, common questions and feedback so you walk in prepared.</p></div>
+<div class="card"><h3>Background check help</h3><p>Guidance to get your documents and references ready for employer checks.</p></div>
+<div class="card"><h3>LinkedIn profile</h3><p>A profile that helps recruiters find you and understand your value quickly.</p></div>
+<div class="card"><h3>Full job support</h3><p>One point of contact for the whole process, from first resume to offer.</p></div>
+</div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2>Why job seekers choose Mr.Apply</h2>
+<p class="lead">More than applications: a full UK job search service that keeps you informed at every step.</p>
+<div class="perks">
+<div class="card perk"><div class="ic">📄</div><div><h3>UK-format CV and cover letters</h3><p>Written the way UK recruiters expect, tailored to each role.</p></div></div>
+<div class="card perk"><div class="ic">🔗</div><div><h3>Daily application tracker</h3><p>See the link to every job we apply to, updated daily in one shared Google Sheet.</p></div></div>
+<div class="card perk"><div class="ic">📊</div><div><h3>Weekly progress report</h3><p>See how many applications went out and which roles they were for.</p></div></div>
+<div class="card perk"><div class="ic">💬</div><div><h3>WhatsApp support</h3><p>Message your recruiter directly and get quick answers.</p></div></div>
+<div class="card perk"><div class="ic">🎯</div><div><h3>Part-time, graduate and full-time roles</h3><p>Whatever stage you’re at, we target roles that fit your goals and availability.</p></div></div>
+<div class="card perk"><div class="ic">💼</div><div><h3>LinkedIn makeover</h3><p>A profile that gets found by UK recruiters and hiring managers.</p></div></div>
+<div class="card perk"><div class="ic">🎤</div><div><h3>Interview coaching</h3><p>Mock interviews and feedback so you walk in confident.</p></div></div>
+<div class="card perk"><div class="ic">🇬🇧</div><div><h3>Applications on UK job boards</h3><p>We search and apply across the UK boards employers actually use, such as Indeed UK, Reed, Totaljobs, CV-Library and LinkedIn.</p></div></div>
+<div class="card perk"><div class="ic">📍</div><div><h3>Targeted by UK city</h3><p>London, Manchester, Birmingham, Leeds, Sheffield and more. Tell us where you want to work and we focus there.</p></div></div>
+<div class="card perk"><div class="ic">📈</div><div><h3>UK job market insights</h3><p>Advice on in-demand roles, typical UK salary ranges and which job titles to target for your skills.</p></div></div>
+<div class="card perk"><div class="ic">🏢</div><div><h3>Recruitment agency outreach</h3><p>We help get your CV in front of UK recruitment agencies, not just job boards.</p></div></div>
+<div class="card perk"><div class="ic">🪪</div><div><h3>UK right-to-work guidance</h3><p>Plain-English guidance on the documents UK employers ask for, so you’re ready for checks.</p></div></div>
+<div class="card perk"><div class="ic">🔔</div><div><h3>Job alerts set up for you</h3><p>We set up alerts for your target UK roles so fresh openings never get missed.</p></div></div>
+</div>
+<div class="chips"><span>🎓 Students</span><span>🧑‍💻 Graduates</span><span>🔄 Career changers</span><span>🌍 International candidates</span></div>
+<div class="chips"><span>London</span><span>Manchester</span><span>Birmingham</span><span>Leeds</span><span>Sheffield</span><span>Liverpool</span><span>Nottingham</span><span>Glasgow</span><span>Remote UK</span></div>
+</div></section>
+
+<section id="promise" class="tint promise"><div class="wrap">
+<h2>Our promise to you</h2>
+<p class="lead">Honest work, clear updates and no mass-sending. This is how we run your job search.</p>
+<div class="grid">
+<div class="card"><div class="ic">✅</div><h3>Honest CV, always</h3><p>We build your CV around your real education, projects and experience. Nothing invented, so it holds up in employer background checks.</p></div>
+<div class="card"><div class="ic">🔍</div><h3>You see everything</h3><p>Every job we apply to is logged with its link in your Google Sheet, with a weekly progress report on top.</p></div>
+<div class="card"><div class="ic">🤝</div><h3>One recruiter, one chat</h3><p>One person manages your process and answers your questions on WhatsApp.</p></div>
+<div class="card"><div class="ic">⚖️</div><h3>No false promises</h3><p>We can’t guarantee interviews or offers. We can guarantee careful, targeted effort and clear reporting.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Quality over quantity</h2>
+<p class="lead">Unlike staffing companies that send mass applications, every application is chosen to match your profile, so it reaches the right employers.</p>
+<div class="stats">
+<div class="stat"><b>700–1,000</b><span>targeted applications a month</span></div>
+<div class="stat"><b>100% UK</b><span>focused on the UK job market</span></div>
+<div class="stat"><b>1 recruiter</b><span>personally manages your process</span></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2>
+<p class="lead">Simple, personal and transparent.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Share your profile</h3><p>Send your resume, skills and the kind of roles you want.</p></div>
+<div class="card"><div class="num">2</div><h3>We get to work</h3><p>Resume and profile polished, then targeted applications go out daily, with every link logged in your Google Sheet.</p></div>
+<div class="card"><div class="num">3</div><h3>Prepare and interview</h3><p>When interest comes in, we help you prepare and follow up.</p></div>
+</div>
+<p class="lead" style="margin-top:22px;font-size:14px">Many clients start seeing responses within weeks, depending on their stack and market demand. Results vary and interviews or offers can’t be guaranteed.</p>
+</div></section>
+
+<section id="pricing" class="tint"><div class="wrap">
+<h2>Payment plans</h2>
+<p class="lead">Start with a resume, or pick the length that suits your search. Longer plans cost less per month, and 3 and 6 month plans include a free resume.</p>
+<div style="margin:-12px 0 30px"><button class="btn" id="finder" type="button">Not sure? Find my plan</button></div>
+<div class="grid plans">
+<div class="card plan"><span class="tag alt">Start here</span><h3>Resume only</h3><div class="price">£10</div><p class="per">One payment</p><ul><li>ATS-friendly resume or CV</li><li>Built around your real education, projects and experience</li><li>Verifiable details, ready for employer background checks</li></ul><a class="btn" href="#details">Choose resume only</a></div>
+<div class="card plan"><h3>1 month</h3><div class="price">£139</div><p class="per">One payment, about £4.60 a day</p><ul><li>LinkedIn profile polish</li><li>Resume making: add for £10</li><li>700–1,000 targeted applications</li><li>Daily application links in a Google Sheet</li><li>Interview support</li></ul><a class="btn" href="#details">Choose 1 month</a></div>
+<div class="card plan"><h3>2 months</h3><div class="price">£259</div><p class="per">About £130 a month, £4.30 a day</p><ul><li>Everything in 1 month</li><li>Resume making: add for £10</li><li>Two months of applications</li><li>Follow-up on every response</li></ul><a class="btn" href="#details">Choose 2 months</a></div>
+<div class="card plan best"><span class="tag">Most popular</span><h3>3 months</h3><div class="price">£379</div><p class="per">About £126 a month, £4.20 a day</p><ul><li>Everything in 2 months</li><li><b>Free resume making</b> (worth £10)</li><li>Three months of applications</li><li>Best value for a longer search</li></ul><a class="btn" href="#details">Choose 3 months</a></div>
+<div class="card plan"><span class="tag alt">Best value</span><h3>6 months</h3><div class="price">£729</div><p class="per">About £122 a month, £4.05 a day</p><ul><li>Everything in 3 months</li><li><b>Free resume making</b> (worth £10)</li><li>Six months of applications</li><li>Lowest monthly price</li></ul><a class="btn" href="#details">Choose 6 months</a></div>
+</div>
+<p class="lead" style="margin:26px 0 0;font-size:14px">Prices are in GBP. Results vary and interviews or offers can’t be guaranteed.</p>
+</div></section>
+
+<section id="details"><div class="wrap">
+<h2>Get in touch: candidate details</h2>
+<p class="lead">Tell us about your background and we’ll reply with next steps. Fields marked * are required.</p>
+<form id="cf" class="form">
+<div><label for="name">Full name *</label><input id="name" name="fi-sender-fullName" required autocomplete="name"></div>
+<div><label for="email">Email *</label><input id="email" name="fi-sender-email" type="email" required autocomplete="email"></div>
+<div><label for="phone">Phone / WhatsApp *</label><input id="phone" name="fi-sender-phone" type="tel" required autocomplete="tel" pattern="\+[0-9]{8,15}" title="Use international format with no spaces, e.g. +447700900123" placeholder="+447700900123"></div>
+<div><label for="jobtype">Looking for *</label><select id="jobtype" name="fi-select-jobType" required><option value="">Select</option><option>Full-time role</option><option>Part-time role</option><option>Graduate role / scheme</option><option>Internship / placement</option></select></div>
+<div><label for="domain">Domain / field *</label><input id="domain" name="fi-text-domain" required placeholder="e.g. Data Science, Java, Marketing"></div>
+<div><label for="exp">Experience</label><input id="exp" name="fi-text-experience" placeholder="e.g. Fresher, 2 years"></div>
+<div><label for="bach">Bachelor’s completion date</label><input id="bach" name="fi-date-bachelorCompletion" type="date"></div>
+<div><label for="mstart">Master’s start date</label><input id="mstart" name="fi-date-masterStart" type="date"></div>
+<div><label for="mend">Master’s end date (or expected)</label><input id="mend" name="fi-date-masterEnd" type="date"></div>
+<div><label for="plan">Preferred plan</label><select id="plan" name="fi-select-plan"><option value="">Not sure yet</option><option>Resume only - £10</option><option>1 month - £139</option><option>2 months - £259</option><option>3 months - £379</option><option>6 months - £729</option></select></div>
+<div><label for="dob">Date of birth (optional)</label><input id="dob" name="fi-date-dob" type="date" autocomplete="bday"></div>
+<div><label for="rtw">Right to work in the UK</label><select id="rtw" name="fi-select-rightToWork"><option value="">Select</option><option>British or Irish citizen</option><option>Settled or pre-settled status</option><option>Student visa</option><option>Graduate visa</option><option>Skilled Worker or other work visa</option><option>Not sure yet</option></select></div>
+<div><label for="start">Available to start from</label><input id="start" name="fi-date-startFrom" type="date"></div>
+<div><label for="cities">Preferred UK cities</label><input id="cities" name="fi-text-cities" placeholder="e.g. Sheffield, Leeds, Remote UK"></div>
+<div><label for="intern">Internship or placement completed?</label><select id="intern" name="fi-select-hasInternship"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+<div><label for="src">How did you hear about us?</label><select id="src" name="fi-select-source"><option value="">Select</option><option>WhatsApp</option><option>LinkedIn</option><option>Instagram</option><option>Friend or family</option><option>Google search</option><option>Other</option></select></div>
+<div class="full"><label for="real">Your real experience, projects and achievements</label><textarea id="real" name="fi-text-experienceDetails" placeholder="Jobs, internships, university projects, volunteering, part-time work…"></textarea><p class="hint">Only include what is true. We write your CV around your real experience and never invent jobs, internships or qualifications.</p></div>
+<div><label for="li">LinkedIn profile link</label><input id="li" name="fi-url-linkedin" type="url" placeholder="https://www.linkedin.com/in/..."></div>
+<div class="full"><label for="resume">Attach your resume (PDF or DOC, up to 10 MB) *</label><input id="resume" name="fi-file-resume" type="file" accept=".pdf,.doc,.docx" required></div>
+<div class="full"><label>Interested in extras? (optional)</label><div class="extras"><label class="xl"><input type="checkbox" name="fi-checkbox-extraCoverLetters" value="yes"> Cover letters for specific roles</label><label class="xl"><input type="checkbox" name="fi-checkbox-extraMockInterview" value="yes"> Extra mock interview</label><label class="xl"><input type="checkbox" name="fi-checkbox-extraApplications" value="yes"> Extra batch of applications</label></div><p class="hint">Tick what you’d like and we’ll confirm what is available and the price before you pay.</p></div>
+<div class="full chk-row"><input id="consent" name="fi-checkbox-consent" type="checkbox" value="yes" required><label for="consent">I agree that Mr.Apply may use my details and resume to help with my job search. *</label></div>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="full"><button class="btn" type="submit">Send my details</button><p class="note" id="fs">Your details and resume are sent securely to our team. We use your details only to help with your job search.</p></div>
+</form>
+</div></section>
+
+<section id="faq" class="tint faq"><div class="wrap faq">
+<h2>Questions we often get</h2>
+<p class="lead">Straight answers before you send your details.</p>
+<div class="faqs">
+<details><summary>Do you guarantee interviews or a job?</summary><p class="ans">No, and nobody honestly can. Many clients start seeing responses within weeks, depending on their stack and market demand. What we guarantee is targeted applications, clear daily links and weekly reporting.</p></details>
+<details><summary>Will you add experience or internships I don’t have?</summary><p class="ans">No. We build your CV around your real education, projects and experience so every detail holds up in employer background checks. If you have little work experience, we present your genuine projects, coursework and part-time work in the strongest honest way.</p></details>
+<details><summary>What do I need to send?</summary><p class="ans">Your current resume, your skills and the kind of roles you want. Fill in the form above and attach your resume. If you don’t have a resume yet, choose the resume-only plan.</p></details>
+<details><summary>How will I see what you apply to?</summary><p class="ans">Every job link is added to your shared Google Sheet daily, and you get a weekly progress report showing how many applications went out and which roles they were for.</p></details>
+<details><summary>Can international students and graduates use Mr.Apply?</summary><p class="ans">Yes, international candidates are welcome. We give plain-English guidance on the documents UK employers ask for. We can’t give immigration advice, so please confirm your work rights on the official UK government website.</p></details>
+<details><summary>Which kinds of roles do you apply for?</summary><p class="ans">Part-time, graduate, internship and full-time roles across the UK, focused on the cities you choose, including remote UK roles.</p></details>
+<details><summary>What happens to my details and resume?</summary><p class="ans">They are sent securely to our team, and we use them only to help with your job search.</p></details>
+</div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+<h2>Ready to get started?</h2>
+<p class="lead" style="margin-left:auto;margin-right:auto">Email us your resume and target role and we’ll reply with next steps.</p>
+<a class="mail" href="mailto:mr.applyusuk@gmail.com?subject=Job%20support%20enquiry">mr.applyusuk@gmail.com</a><br>
+<a class="btn" href="mailto:mr.applyusuk@gmail.com?subject=Job%20support%20enquiry">Email Mr.Apply</a>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mr.Apply · UK job support</div></footer>
+
+<div class="ov" id="ov" aria-hidden="true"><div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1"></div></div>
+<div class="toast" id="toast" role="status"><button class="x" type="button" id="tx" aria-label="Dismiss">×</button><b>🎁 Free profile review</b><p>Send your CV and we’ll tell you what to fix.</p><a class="btn" id="tgo" href="#details">Get my review</a></div>
+<div class="sticky" id="sticky"><span>Free profile review</span><a class="btn" href="#details">Get my review</a></div>
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script>
+var FORM_ID='YOUR-FORM-ID';
+var forminit=new Forminit();
+var form=document.getElementById('cf');
+var fs=document.getElementById('fs');
+var note=fs.textContent;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+if(FORM_ID==='YOUR-FORM-ID'){fs.textContent='Form is not connected yet.';return;}
+var file=form.elements['fi-file-resume'].files[0];
+if(file&&file.size>10*1024*1024){fs.textContent='Resume is too large. Please upload a file under 10 MB.';window.MrApply.fail('Your resume is too large. Please upload a file under 10 MB.');return;}
+var b=form.querySelector('button');
+b.disabled=true;b.textContent='Sending...';fs.textContent='';
+var r=await forminit.submit(FORM_ID,new FormData(form));
+b.disabled=false;b.textContent='Send my details';
+if(r.error){fs.textContent='Could not send: '+r.error.message;window.MrApply.fail('Could not send: '+r.error.message);return;}
+form.reset();
+fs.textContent='Thank you! We have received your details and will reply by email soon.';
+window.MrApply.ok();
+});
+</script>
+
+<script>
+(function(){
+var ov=document.getElementById('ov'),pop=document.getElementById('pop'),toast=document.getElementById('toast'),last=null,EMAIL='mr.applyusuk@gmail.com';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function open(kind,nodes,label){
+ last=document.activeElement;
+ pop.className='pop '+kind;pop.textContent='';pop.setAttribute('aria-label',label||'Details');
+ var x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Close');x.onclick=close;
+ pop.appendChild(x);nodes.forEach(function(n){pop.appendChild(n)});
+ ov.classList.remove('out');ov.classList.add('on');ov.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';pop.focus();
+}
+function close(cb){
+ if(!ov.classList.contains('on'))return;
+ ov.classList.add('out');
+ setTimeout(function(){ov.classList.remove('on','out');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';if(typeof cb==='function')cb();else if(last&&last.focus)last.focus();},200);
+}
+function goForm(plan){
+ close(function(){
+  var sel=document.getElementById('plan');
+  if(plan&&sel){var o=Array.prototype.find.call(sel.options,function(o){return o.text.toLowerCase().indexOf(plan.toLowerCase())===0});if(o)sel.value=o.value}
+  document.getElementById('details').scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){document.getElementById('name').focus({preventScroll:true})},650);
+ });
+}
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+/* 1. Plan details: zoom-bounce popup */
+Array.prototype.forEach.call(document.querySelectorAll('.plan'),function(card){
+ var btn=card.querySelector('.btn');
+ btn.addEventListener('click',function(e){
+  e.preventDefault();
+  var name=card.querySelector('h3').textContent;
+  var acts=el('div','acts'),go=el('button','btn','Continue with this plan');go.type='button';go.onclick=function(){goForm(name)};
+  var back=el('button','btn alt','Compare plans');back.type='button';back.onclick=function(){close()};
+  acts.appendChild(go);acts.appendChild(back);
+  var list=card.querySelector('ul').cloneNode(true);
+  open('zoom',[el('h3',null,name),el('div','price',card.querySelector('.price').textContent),el('p',null,card.querySelector('.per').textContent),list,acts,el('p','fine','Prices are in GBP. Results vary and interviews or offers can’t be guaranteed.')],name+' plan');
+ });
+});
+
+/* 2. Get in touch: 3D flip popup */
+var gt=document.querySelector('header .btn');
+if(gt)gt.addEventListener('click',function(e){
+ e.preventDefault();
+ var mail=el('a','mailbig',EMAIL);mail.href='mailto:'+EMAIL+'?subject=Job%20support%20enquiry';
+ var acts=el('div','acts');
+ var em=el('a','btn','Email Mr.Apply');em.href=mail.href;
+ var cp=el('button','btn alt','Copy email');cp.type='button';
+ cp.onclick=function(){try{navigator.clipboard.writeText(EMAIL).then(function(){cp.textContent='Copied ✓'},function(){cp.textContent='Copy failed'})}catch(err){cp.textContent='Copy failed'}};
+ var fm=el('button','btn alt','Send my details');fm.type='button';fm.onclick=function(){goForm()};
+ acts.appendChild(em);acts.appendChild(cp);acts.appendChild(fm);
+ open('flip',[el('h3',null,'Get in touch'),el('p',null,'Email us your resume and target role and we’ll reply with next steps.'),mail,acts],'Get in touch');
+});
+
+/* 3. Result popups: success drops in with a drawn tick, errors shake */
+function ok(){
+ var box=el('div');
+ box.innerHTML='<svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#188038" stroke-width="3"/><path d="M14 27l8 8 16-17" fill="none" stroke="#188038" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ var cols=['#c81e32','#f5b94a','#188038','#15346a'];
+ for(var i=0;i<16;i++){var c=el('span','conf'),a=i/16*Math.PI*2,d=90+Math.random()*50;c.style.background=cols[i%4];c.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px');c.style.setProperty('--dy',Math.round(Math.sin(a)*d)+'px');c.style.setProperty('--rot',Math.round(Math.random()*540)+'deg');box.appendChild(c)}
+ var acts=el('div','acts'),b=el('button','btn','Done');b.type='button';b.onclick=function(){close()};acts.appendChild(b);
+ open('drop',[box,el('h3',null,'Details received'),el('p',null,'We have received your details and will reply by email soon.'),acts],'Details received');
+}
+function fail(msg){
+ var acts=el('div','acts'),b=el('button','btn','Back to the form');b.type='button';b.onclick=function(){close()};acts.appendChild(b);
+ open('shake',[el('h3',null,'Not sent yet'),el('p',null,msg),acts],'Form error');
+}
+window.MrApply={ok:ok,fail:fail,open:open,close:close,goForm:goForm,el:el};
+
+/* 4. Offer toast: slides in from the right once per visit */
+function hideToast(){if(!toast.classList.contains('on'))return;toast.classList.add('off');setTimeout(function(){toast.classList.remove('on','off')},350)}
+document.getElementById('tx').onclick=hideToast;
+document.getElementById('tgo').addEventListener('click',function(){hideToast()});
+var seen=false;try{seen=sessionStorage.getItem('mrapplyToast')==='1'}catch(e){}
+if(!seen){setTimeout(function(){
+ var d=document.getElementById('details').getBoundingClientRect();
+ if(ov.classList.contains('on')||(d.top<window.innerHeight&&d.bottom>0))return;
+ toast.classList.add('on');try{sessionStorage.setItem('mrapplyToast','1')}catch(e){}
+ setTimeout(hideToast,14000);
+},9000)}
+
+/* 5. Pricing cards rise in one after another when scrolled to */
+if('IntersectionObserver' in window){
+ var plans=document.querySelectorAll('.plan');
+ Array.prototype.forEach.call(plans,function(p){p.classList.add('pre')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=Array.prototype.indexOf.call(plans,en.target);en.target.style.transitionDelay=(i*0.1)+'s';en.target.classList.add('show');io.unobserve(en.target)}})},{threshold:.15});
+ Array.prototype.forEach.call(plans,function(p){io.observe(p)});
+}
+})();
+</script>
+<script>
+(function(){
+var st=document.getElementById('sticky'),det=document.getElementById('details'),ov=document.getElementById('ov'),tick=false;
+function chk(){
+ tick=false;
+ var d=det.getBoundingClientRect(),inForm=d.top<window.innerHeight*0.7&&d.bottom>0;
+ var show=window.scrollY>600&&!inForm&&!ov.classList.contains('on');
+ st.classList.toggle('on',show);
+}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(chk)}},{passive:true});
+window.addEventListener('resize',chk);
+})();
+</script>
+<script>
+(function(){
+var M=window.MrApply,el=M.el,btn=document.getElementById('finder');
+if(!btn)return;
+function plan(name){var c=null;Array.prototype.forEach.call(document.querySelectorAll('.plan'),function(p){if(p.querySelector('h3').textContent===name)c=p});return c}
+var steps=[
+ {q:'What do you need most?',o:[['A professional UK CV only','cv'],['Applications sent for me, plus support','apps']]},
+ {q:'How long do you expect your search to take?',o:[['About a month','1 month'],['About 2 months','2 months'],['About 3 months','3 months'],['6 months or longer','6 months']],only:'apps'},
+ {q:'Do you already have a strong UK-format CV?',o:[['Yes, it’s ready','yes'],['No, I need one','no']],only:'apps'}
+];
+var ans,box,dots,idx,body;
+function render(back){
+ body.textContent='';
+ var list=steps.filter(function(s){return !s.only||ans.t==='apps'});
+ for(var i=0;i<dots.children.length;i++)dots.children[i].className=i<=idx?'on':'';
+ if(idx>=list.length){return result()}
+ var st=list[idx],wrap=el('div','qstep'+(back?' back':''));
+ wrap.appendChild(el('h3',null,st.q));
+ st.o.forEach(function(o){
+  var b=el('button','opt',o[0]);b.type='button';
+  b.onclick=function(){
+   if(st===steps[0])ans.t=o[1];else if(st===steps[1])ans.len=o[1];else ans.cv=o[1];
+   idx++;render();
+  };
+  wrap.appendChild(b);
+ });
+ if(idx>0){var bk=el('button','btn alt','Back');bk.type='button';bk.style.marginTop='6px';bk.onclick=function(){idx--;render(true)};wrap.appendChild(bk)}
+ body.appendChild(wrap);
+}
+function result(){
+ var name=ans.t==='cv'?'Resume only':ans.len,c=plan(name),w=el('div','qstep pick');
+ w.appendChild(el('p',null,'Your best fit'));
+ w.appendChild(el('h3',null,name));
+ w.appendChild(el('div','price',c.querySelector('.price').textContent));
+ w.appendChild(el('p',null,c.querySelector('.per').textContent));
+ var why='';
+ if(ans.t==='cv')why='A UK-format CV built around your real education, projects and experience.';
+ else if(ans.cv==='no'&&(name==='1 month'||name==='2 months'))why='You need a CV, so add resume making for £10 when you send your details.';
+ else if(ans.cv==='no')why='Resume making is free on this plan, so your new CV is covered.';
+ else why='Targeted applications go out daily, with every link logged in your Google Sheet.';
+ w.appendChild(el('p','why',why));
+ var acts=el('div','acts'),go=el('button','btn','Choose '+name);go.type='button';go.onclick=function(){M.goForm(name)};
+ var again=el('button','btn alt','Start again');again.type='button';again.onclick=function(){start()};
+ acts.appendChild(go);acts.appendChild(again);w.appendChild(acts);
+ w.appendChild(el('p','fine','Results vary and interviews or offers can’t be guaranteed.'));
+ body.appendChild(w);
+}
+function start(){
+ ans={};idx=0;dots=el('div','qdots');for(var i=0;i<3;i++)dots.appendChild(el('i'));
+ body=el('div');
+ M.open('zoom',[el('h3',null,'Find my plan'),dots,body],'Find my plan');
+ render();
+}
+btn.addEventListener('click',start);
+})();
+</script>
+</body>
+</html>
